@@ -56,7 +56,7 @@ window.finishLoading=function(){if(window.walkthroughRendered)return;window.walk
 <input id="sun-time" type="hidden" value="08:00"><label>Date <input id="sun-date" type="date" value="2026-12-08"></label>
 <details><summary>Location: LPN Place Ratchayothin C (editable)</summary><label>Latitude <input id="sun-lat" type="number" value="13.8302159" min="-90" max="90" step="0.0001"></label><label>Longitude <input id="sun-lon" type="number" value="100.5716465" min="-180" max="180" step="0.0001"></label><label>UTC offset <input id="sun-zone" type="number" value="7" min="-12" max="14" step="0.25"></label></details>
 <label>Window view <select id="night-view-mode"><option value="auto" selected>Day / night photos: automatic</option><option value="day">08:00 daytime photo</option><option value="on">22:00 night photo</option><option value="off">Hide window photos</option></select></label><p id="night-photo-status">Your window photos · 8 Dec 2026, 08:00 / 7 Dec 2026, 22:00 · 2D backdrops facing 150°</p><p id="sun-status" role="status">Approximate solar position · window 150° · main door 330°.</p></details><details><summary>Ceiling lights</summary><button id="ceiling-on-all">All ceiling on</button><button id="ceiling-off-all">All ceiling off</button><p>Tap a ceiling fixture to switch it. At night, all room lights off leaves only faint outdoor illumination. Daylight remains when the sun is above the horizon.</p><div id="ceiling-light-list"></div></details></details>
-<details class="menu-row" id="help-menu"><summary>Help &amp; measurement</summary><button id="measure-clear">Clear measurement</button><p id="measure-status" role="status" aria-live="polite">Enable Measure, then tap two model surfaces. Dimensions follow this concept model.</p><details id="intro-panel"><summary>White Residence</summary><h1>White Residence</h1><p>Luxury white renovation · 27.56 m² interior · 2.4 m ceiling</p><p>Drag to look • WASD to move • Arrow keys to look • Touch arrows on mobile</p></details><details id="note" class="inline-help"><summary>Model notes</summary>Stepped building outline reconstructed from the dimensioned reference. Window and balcony-door sizes/heights are photo estimates; the dimensions are estimated from the supplied plan. Interior partition thickness and joinery depths remain design assumptions. Opaque white bathroom door; other doors are glass, with a yellow glass main entrance. Existing-style metal balcony railing: 1.5 m. Exterior window/door headers and concrete returns are retained. Window bearing: 150° clockwise from north; main door: 330°. Sun location: LPN Place Ratchayothin, Building C. Main door stays closed. Use the bathroom door button separately. Use Lighting &amp; time to switch ceiling lights individually.</details></details>
+<details class="menu-row" id="help-menu"><summary>Help &amp; measurement</summary><button id="measure-clear">Clear measurement</button><p id="measure-status" role="status" aria-live="polite">Enable Measure, then tap two model surfaces. Dimensions follow this concept model.</p><details id="intro-panel"><summary>White Residence</summary><h1>White Residence</h1><p>Luxury white renovation · site dimensions · 2.4 m ceiling</p><p>Drag to look • WASD to move • Arrow keys to look • Touch arrows on mobile</p></details><details id="note" class="inline-help"><summary>Model notes</summary>Site measurements in cm. AN is 177.7 wide and 159 high with a 39 sill. Y is permanently open. W and AP set the 212 and 87 cm reference spans along the open bedroom side. Wall thicknesses, balcony depth and remaining offsets are inferred. The bathroom and kitchen have a 3 cm difference in partition depth. Opaque white bathroom door; other doors are glass, with a yellow glass main entrance. Existing-style metal balcony railing: 1.5 m. Exterior window/door headers and concrete returns are retained. Window bearing: 150° clockwise from north; main door: 330°. Sun location: LPN Place Ratchayothin, Building C. Main door stays closed. Use the bathroom door button separately. Use Lighting &amp; time to switch ceiling lights individually.</details></details>
 </details></nav></aside><script>(()=>{const button=document.getElementById('menus-toggle');button.addEventListener('click',()=>{const hidden=document.body.classList.toggle('menus-hidden');button.textContent=hidden?'Show menus':'Hide menus';button.setAttribute('aria-pressed',String(hidden));});})();</script><script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -89,10 +89,10 @@ function tex(kind){const c=document.createElement('canvas');c.width=c.height=512
 
 const wood=new THREE.MeshStandardMaterial({map:tex('wood'),roughness:.45}),stone=new THREE.MeshStandardMaterial({map:tex('stone'),roughness:.28});
 const whiteMarbleFloor=new THREE.MeshPhysicalMaterial({map:surfaceTexture('marble'),color:'#fffdf8',roughness:.19,metalness:0,clearcoat:.6,clearcoatRoughness:.12});whiteMarbleFloor.map.repeat.set(3,3);
-const surveyedInterior=[[.20,0],[3.01,0],[3.01,1.03],[5.53,1.03],[5.53,2.74],[5.32,2.74],[5.32,3.77],[5.53,3.77],[5.53,5.59],[.39,5.59],[.39,4.98],[0,4.98],[0,3.77],[.21,3.77],[.21,2.74],[0,2.74],[0,.44],[.20,.44]];
-const surveyedBalcony=[[3.01,0],[5.33,0],[5.33,.44],[5.53,.44],[5.53,1.03],[3.01,1.03]];
-const surveyedOuter=[[.20,0],[5.33,0],[5.33,.44],[5.53,.44],[5.53,2.74],[5.32,2.74],[5.32,3.77],[5.53,3.77],[5.53,5.59],[.39,5.59],[.39,4.98],[0,4.98],[0,3.77],[.21,3.77],[.21,2.74],[0,2.74],[0,.44],[.20,.44]];
-const surveyedBathroom=[[.21,3.12],[1.66,3.12],[1.66,5.59],[.39,5.59],[.39,4.98],[0,4.98],[0,3.77],[.21,3.77]];
+const surveyedInterior=[[.14,0],[2.911,0],[2.911,1.13],[5.431,1.13],[5.431,2.77],[5.221,2.77],[5.221,3.80],[5.431,3.80],[5.431,5.51],[.621,5.51],[.621,5.17],[.261,5.17],[.261,3.92],[.471,3.92],[.471,3.09],[.14,3.09],[.14,2.712],[0,2.712],[0,.45],[.14,.45]];
+const surveyedBalcony=[[2.911,0],[5.231,0],[5.231,.44],[5.431,.44],[5.431,1.13],[2.911,1.13]];
+const surveyedOuter=[[.14,0],[5.231,0],[5.231,.44],[5.431,.44],[5.431,2.77],[5.221,2.77],[5.221,3.80],[5.431,3.80],[5.431,5.51],[.621,5.51],[.621,5.17],[.261,5.17],[.261,3.92],[.471,3.92],[.471,3.09],[.14,3.09],[.14,2.712],[0,2.712],[0,.45],[.14,.45]];
+const surveyedBathroom=[[.471,3.09],[1.571,3.09],[1.571,5.51],[.621,5.51],[.621,5.17],[.261,5.17],[.261,3.92],[.471,3.92]];
 function polygonArea(points){return Math.abs(points.reduce((sum,p,i)=>{const q=points[(i+1)%points.length];return sum+p[0]*q[1]-q[0]*p[1]},0))/2}
 function insideSurvey(x,z){let inside=false;for(let i=0,j=surveyedOuter.length-1;i<surveyedOuter.length;j=i++){const a=surveyedOuter[i],b=surveyedOuter[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside}
 function distanceToEdge(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)}
@@ -112,24 +112,24 @@ function exteriorWall(a,b){
  const sign=insideSurvey(mx+nx*.02,mz+nz*.02)?-1:1;
  structureBox(mx+sign*nx*.05,1.2,mz+sign*nz*.05,Math.abs(dx)<.001?.10:len,2.4,Math.abs(dz)<.001?.10:len);
 }
-for(let i=0;i<surveyedOuter.length;i++){const a=surveyedOuter[i],b=surveyedOuter[(i+1)%surveyedOuter.length];if(a[1]===0&&b[1]===0||a[1]===5.59&&b[1]===5.59)continue;exteriorWall(a,b)}
+for(let i=0;i<surveyedOuter.length;i++){const a=surveyedOuter[i],b=surveyedOuter[(i+1)%surveyedOuter.length];if(a[1]===0&&b[1]===0||a[1]===5.51&&b[1]===5.51)continue;exteriorWall(a,b)}
 // Surveyed concrete/setback volumes stay outside the usable polygon and cannot be hidden as furniture.
-for(const [x,z,w,d] of [[.1,.22,.2,.44],[.105,3.255,.21,1.03],[.195,5.285,.39,.61],[5.425,3.255,.21,1.03],[5.43,.22,.20,.44]])structureBox(x,1.2,z,w,2.4,d);
-// Existing bedroom window: photo-derived 1.80 W x 1.80 H, 0.25 m sill.
-const windowSpec={left:.55,width:1.80,sill:.25,height:1.80,head:2.05,transom:.85,estimated:true};
-structureBox(.375,1.2,-.05,.35,2.4,.10);structureBox(2.68,1.2,-.05,.66,2.4,.10);
-structureBox(1.45,.125,-.05,1.80,.25,.10);structureBox(1.45,2.225,-.05,1.80,.35,.10,wall,false);
-const existingFrame=mat('#edf0ee',.22,.35),windowAssembly=new THREE.Group();windowAssembly.name='Existing bedroom window — photo-estimated';windowAssembly.userData.structural=true;scene.add(windowAssembly);
+for(const [x,z,w,d] of [[.07,.225,.14,.45],[.07,2.901,.14,.378],[.236,3.505,.47,.83],[.441,5.34,.36,.34],[5.326,3.285,.21,1.03],[5.331,.22,.2,.44]])structureBox(x,1.2,z,w,2.4,d);
+// AN: field dimensions in metres
+const windowSpec={left:.517,width:1.777,sill:.39,height:1.59,head:1.98,transom:.92,estimated:false};
+structureBox(.3285,1.2,-.05,.377,2.4,.10);structureBox(2.5525,1.2,-.05,.517,2.4,.10);
+structureBox(1.4055,.195,-.05,1.777,.39,.10);structureBox(1.4055,2.19,-.05,1.777,.42,.10,wall,false);
+const existingFrame=mat('#edf0ee',.22,.35),windowAssembly=new THREE.Group();windowAssembly.name='Existing bedroom window — measured';windowAssembly.userData.structural=true;scene.add(windowAssembly);
 function windowPart(x,y,w,height,material=existingFrame,depth=.075){return structureBox(x,y,-.015,w,height,depth,material,false,windowAssembly)}
-for(const x of [.55,2.35])windowPart(x,1.15,.035,1.80);
-for(const y of [.2675,.85,2.0325])windowPart(1.45,y,1.80,.035);
-for(const x of [1.0,1.90])windowPart(x,1.45,.027,1.16);
-windowPart(1.45,.55,.027,.55);
-for(const [x,w] of [[.775,.415],[1.45,.865],[2.125,.415]])windowPart(x,1.45,w,1.16,glass,.018);
-for(const x of [1.0,1.90])windowPart(x,.55,.865,.55,glass,.018);
+for(const x of [.5345,2.2765])windowPart(x,1.185,.035,1.59);
+for(const y of [.4075,.92,1.9625])windowPart(1.4055,y,1.777,.035);
+for(const x of [.96125,1.84975])windowPart(x,1.44125,.027,1.0075);
+windowPart(1.4055,.66375,.027,.4775);
+for(const [x,w] of [[.749875,.39575],[1.4055,.8615],[2.061125,.39575]])windowPart(x,1.44125,w,1.0075,glass,.018);
+for(const x of [.972,1.839])windowPart(x,.66375,.84,.4775,glass,.018);
 // Fixed external bedroom/balcony divider and retained internal renovation partitions.
-wz(3.01,.515,1.03);
-const partition={x:3.01,start:1.03,leftJoin:1.95,rightJoin:4.12,end:5.59};
+wz(2.861,.59,1.18); // Y left permanently clear
+const partition={x:3.111,start:2.12,leftJoin:2.99,rightJoin:4.36,end:5.51};
 const fixedGlassWidth=partition.rightJoin-partition.leftJoin;
 const fixedGlassZ=(partition.leftJoin+partition.rightJoin)/2;
 const partitionCenterPane=structureBox(partition.x,1.2,fixedGlassZ,.016,2.37,fixedGlassWidth,glass,true);
@@ -139,15 +139,15 @@ for(const z of [partition.start,partition.leftJoin,partition.rightJoin,partition
  structureBox(partition.x,1.2,z,.025,2.4,.024,existingFrame,false);
 for(const y of [.0125,2.3875])
  structureBox(partition.x,y,(partition.start+partition.end)/2,.11,.025,partition.end-partition.start,existingFrame,false);
-wx(1.61,3.12,2.80);wz(1.66,3.58,.92);wz(1.66,5.165,.85);
-const showerFixedPane=structureBox(.415,1.2,4.015,.83,2.4,.025,glass,true);
-// Existing balcony door opening: estimated 1.60 W x 2.05 H, with fixed header.
-const balconyDoorSpec={left:3.47,width:1.60,height:2.05,centre:4.27,estimated:true};
-structureBox(3.24,1.2,1.03,.46,2.4,.10);structureBox(5.30,1.2,1.03,.46,2.4,.10);
-structureBox(4.27,2.225,1.03,1.60,.35,.10,wall,false);
+wx(1.455,3.04,2.63);structureBox(2.9455,1.2,3.045,.351,2.4,.09);structureBox(2.396,1.2,3.105,1.45,2.4,.03);structureBox(1.596,1.2,3.505,.05,2.4,.83);structureBox(1.646,1.2,3.52,.05,2.4,.80);structureBox(1.596,1.2,5.16,.05,2.4,.70);structureBox(1.646,1.2,5.14,.05,2.4,.74);
+const showerFixedPane=structureBox(.746,1.2,3.89,.55,2.4,.025,glass,true);
+// AO measured opening, existing height
+const balconyDoorSpec={left:3.335,width:1.649,height:2.05,centre:4.1595,estimated:false};
+structureBox(3.123,1.2,1.13,.424,2.4,.10);structureBox(5.2075,1.2,1.13,.447,2.4,.10);
+structureBox(4.1595,2.225,1.13,1.649,.35,.10,wall,false);
 // Front entrance is unchanged in width/height, repositioned with the corrected wall.
-structureBox(1.70,1.2,5.64,2.62,2.4,.10);structureBox(4.70,1.2,5.64,1.66,2.4,.10);
-structureBox(3.44,2.275,5.64,.86,.25,.10,wall,false);
+structureBox(1.871,1.2,5.56,2.50,2.4,.10);structureBox(4.711,1.2,5.56,1.44,2.4,.10);
+structureBox(3.556,2.275,5.56,.87,.25,.10,wall,false);
 
 function frame(x,z,w,axis='x',height=2.4,frameMaterial=gold){if(axis==='x'){box(x-w/2,height/2,z,.025,height,.045,frameMaterial);box(x+w/2,height/2,z,.025,height,.045,frameMaterial);box(x,height-.0125,z,w,.025,.045,frameMaterial)}else{box(x,height/2,z-w/2,.045,height,.025,frameMaterial);box(x,height/2,z+w/2,.045,height,.025,frameMaterial);box(x,height-.0125,z,.045,.025,w,frameMaterial)}}
 const sliders=[];
@@ -161,17 +161,17 @@ const partitionSliders=[
  return {p:pane,pane,x,z,w,axis:'z',travel:direction*w,height:2.4,frameMaterial:existingFrame,name,isOpen:true,partition:true};
 });
 sliders.push(...partitionSliders);
-frame(4.27,1.03,1.60,'x',2.05,existingFrame);
-frame(3.87,1.005,.80,'x',2.05,existingFrame);
-const balconyFixedPane=structureBox(3.87,1.025,1.005,.775,2.025,.018,glass,true);
-structureBox(4.27,.0125,1.03,1.60,.025,.09,existingFrame,false);
-const balconyLeaf=box(4.67,1.025,1.055,.775,2.025,.018,glass);
-sliders.push({p:balconyLeaf,pane:balconyLeaf,x:4.67,z:1.055,w:.80,axis:'x',travel:-.80,height:2.05,frameMaterial:existingFrame,name:'Balcony sliding door',isOpen:true,fixedPane:balconyFixedPane,openingCenterX:4.27,openingWidth:1.60});
-frame(.83,4.04,1.66,'x',2.4,existingFrame);const showerLeaf=box(1.245,1.2,4.055,.805,2.375,.018,glass);
-sliders.push({p:showerLeaf,pane:showerLeaf,x:1.245,z:4.055,w:.83,axis:'x',travel:-.83,height:2.4,frameMaterial:existingFrame,name:'Shower sliding door',isOpen:false,fixedPane:showerFixedPane,openingCenterX:.83,openingWidth:1.66});
+frame(4.1595,1.13,1.649,'x',2.05,existingFrame);
+frame(3.74725,1.105,.8245,'x',2.05,existingFrame);
+const balconyFixedPane=structureBox(3.74725,1.025,1.105,.7995,2.025,.018,glass,true);
+structureBox(4.1595,.0125,1.13,1.649,.025,.09,existingFrame,false);
+const balconyLeaf=box(4.57175,1.025,1.155,.7995,2.025,.018,glass);
+sliders.push({p:balconyLeaf,pane:balconyLeaf,x:4.57175,z:1.155,w:.8245,axis:'x',travel:-.8245,height:2.05,frameMaterial:existingFrame,name:'Balcony sliding door',isOpen:true,fixedPane:balconyFixedPane,openingCenterX:4.1595,openingWidth:1.649});
+frame(1.021,3.92,1.10,'x',2.4,existingFrame);const showerLeaf=box(1.296,1.2,3.935,.525,2.375,.018,glass);
+sliders.push({p:showerLeaf,pane:showerLeaf,x:1.296,z:3.935,w:.55,axis:'x',travel:-.55,height:2.4,frameMaterial:existingFrame,name:'Shower sliding door',isOpen:false,fixedPane:showerFixedPane,openingCenterX:1.021,openingWidth:1.10});
 
 // Main entrance and bathroom swing leaf, shown open to preserve circulation.
-frame(3.44,5.59,.86,'x',2.2);const entryGlass=new THREE.MeshPhysicalMaterial({color:'#ffd529',transparent:true,opacity:.48,roughness:.09,metalness:.08,side:THREE.DoubleSide,depthWrite:false});const entryLeaf=box(3.44,1.075,5.59,.86,2.15,.035,entryGlass,true);frame(1.66,4.39,.7,'z');const bathPivot=new THREE.Group();bathPivot.position.set(1.66,0,4.74);scene.add(bathPivot);let bathOpen=true;const bathroomDoor=box(0,1.2,-.35,.035,2.375,.7,white,false,bathPivot);bathPivot.rotation.y=Math.PI/2;
+frame(3.556,5.51,.87,'x',2.2);const entryGlass=new THREE.MeshPhysicalMaterial({color:'#ffd529',transparent:true,opacity:.48,roughness:.09,metalness:.08,side:THREE.DoubleSide,depthWrite:false});const entryLeaf=box(3.556,1.075,5.51,.87,2.15,.035,entryGlass,true);frame(1.621,4.345,.85,'z');const bathPivot=new THREE.Group();bathPivot.position.set(1.621,0,4.77);scene.add(bathPivot);let bathOpen=true;const bathroomDoor=box(0,1.2,-.425,.035,2.375,.85,white,false,bathPivot);bathPivot.rotation.y=Math.PI/2;
 
 function recordCabinetBody(body,x,z,w,d,height,base,front,owner=currentFurniture){
  if(!owner)return body;(owner.userData.cabinetSections??=[]).push({body,x,z,w,d,height,base,front,decor:[]});return body;
@@ -188,14 +188,14 @@ function builtInCabinetBox(x,y,z,w,height,d,front){const mesh=box(x,y,z,w,height
 
 // Bedroom: desk by the stepped wall, full-height wardrobe beside the glass track.
 beginFurniture('Bed');box(1.18,.20,1.03,1.8,.20,2,white,true);for(const x of [.40,1.96])for(const z of [.17,1.89])box(x,.05,z,.04,.10,.04,dark);box(1.18,.36,1.03,1.79,.12,1.98,cloth);box(1.18,.435,1.36,1.8,.04,1.1,mat('#d3cbbf',1));for(const z of [.6,1.44]){const pillow=box(.55,.48,z,.7,.12,.4,white);pillow.rotation.y=Math.PI/2;}box(.17,.30,1.26,.16,.60,1.62,white);endFurniture();
-const bedroomDesk={left:.220,width:1.45,depth:.55,back:3.065};
+const bedroomDesk={left:.15,width:1.45,depth:.55,back:2.985};
 const deskCenterX=bedroomDesk.left+bedroomDesk.width/2;
 const workstationX=deskCenterX+.07;
 const wardrobeWidth=1.17;
 const wardrobeLeft=bedroomDesk.left+bedroomDesk.width+.055;
-const wardrobeSpec={left:wardrobeLeft,right:wardrobeLeft+wardrobeWidth,face:2.537,wall:3.067,height:2.40};
+const wardrobeSpec={left:wardrobeLeft,right:wardrobeLeft+wardrobeWidth,face:2.457,wall:2.987,height:2.40};
 const wardrobeX=wardrobeSpec.left+wardrobeWidth/2;
-const wardrobeEnd=partition.x-.055-.005; // Leave 5 mm beside the glass track.
+const wardrobeEnd=2.77; // Leave 5 mm beside the glass track.
 const wardrobeBodyZ=(wardrobeSpec.face+.003+wardrobeSpec.wall)/2;
 const wardrobeDepth=wardrobeSpec.wall-wardrobeSpec.face-.003;
 const wardrobeFillerX=(wardrobeSpec.right+wardrobeEnd)/2;
@@ -209,17 +209,17 @@ box(deskCenterX,.77,bedroomDesk.back-bedroomDesk.depth/2,bedroomDesk.width,.07,b
 cabinet(bedroomDesk.left+.235,bedroomDesk.back-.257,.45,.5,.65);
 endFurniture();
 beginFurniture('Bedroom computer');
-box(workstationX,1.12,3.035,.55,.36,.035,dark);box(workstationX,.93,2.95,.035,.2,.04,gold);
+box(workstationX,1.12,2.95,.55,.36,.035,dark);box(workstationX,.93,2.88,.035,.2,.04,gold);
 endFurniture();
 beginFurniture('Bedroom chair');
-box(workstationX,.48,2.38,.44,.08,.42,cloth);box(workstationX,.73,2.2,.44,.46,.07,cloth);box(workstationX,.24,2.38,.06,.44,.06,gold);
+box(workstationX,.48,2.32,.44,.08,.42,cloth);box(workstationX,.73,2.2,.44,.46,.07,cloth);box(workstationX,.24,2.32,.06,.44,.06,gold);
 endFurniture();
-cabinet(1.25,2.94,1.1,.22,.45,'x',1.85);
+cabinet(1.25,2.86,1.1,.22,.45,'x',1.85);
 // Living: media wall, tall entrance storage, shallow display cupboards, sofa.
 beginFurniture('TV wall panel');box(2.89,1.24,2.66,.035,1.38,1.25,stone);endFurniture();const seatedEyeHeight=1.16;
-const mediaWall={startZ:1.08,endZ:5.59,height:2.40,towerWidth:1.20,entranceExtension:.40};
+const mediaWall={startZ:1.18,endZ:5.51,height:2.40,towerWidth:1.20,entranceExtension:.25};
 const mediaCenterZ=(mediaWall.startZ+mediaWall.endZ-mediaWall.entranceExtension)/2;
-const tallBay={depth:.345,backX:5.505};
+const tallBay={depth:.345,backX:5.421};
 const cabinetFront=tallBay.backX-tallBay.depth;
 const cabinetFaceOffset=.005,screenDepth=.04;
 const screenDiagonal=65*.0254;
@@ -232,7 +232,7 @@ const recessHeight=screen.height+2*screenGap;
 const screenCenterY=1.1485;
 const recessBottom=screenCenterY-recessHeight/2;
 beginFurniture('TV');const tvDisplay=box(screen.x,screenCenterY,mediaCenterZ,screenDepth,screen.height,screen.width,dark);tvDisplay.name='65-inch TV';endFurniture();cabinet(4.98,1.55,.22,.75,2.1,'z');
-const sofaBackX=3.11;
+const sofaBackX=3.19;
 const sofaLeather=mat('#513831',.46),sofaSeatLeather=mat('#5d4036',.49),sofaSeam=mat('#3a2823',.55);
 const sofa=beginFurniture('Nitori NOARK2S sofa bed');
 sofa.userData.dimensionsCm=[210,84,86];
@@ -259,12 +259,12 @@ beginFurniture('Living room rug');box(4.05,.025,2.95,1.58,.025,2.08,mat('#e2ddd3
 endFurniture();// Kitchen worktop and upper cupboards, fridge and wall-facing desk.
 beginFurniture('Kitchen counter');cabinet(2.11,3.42,1.18,.52,.84);box(2.11,.92,3.42,1.22,.06,.56,stone);box(1.88,.96,3.42,.48,.02,.34,dark);box(2.5,.96,3.42,.3,.02,.3,dark);box(1.88,1.12,3.23,.025,.33,.025,gold);endFurniture();cabinet(2.1,3.31,1.18,.3,.61,'x',1.6);beginFurniture('Fridge');cabinet(1.82,5.22,.61,.6,2.15);box(1.82,1.1,4.906,.53,1.89,.025,mat('#d8dddc',.25,.5));box(1.82,1.6,4.88,.48,.015,.02,dark);endFurniture();beginFurniture('Kitchen desk');box(2.42,.77,5.27,.53,.07,.5,stone,true);cabinet(2.42,5.43,.53,.22,.55,'x',1.65);endFurniture();beginFurniture('Kitchen chair');box(2.42,.48,4.87,.4,.08,.4,cloth);box(2.42,.72,4.69,.4,.45,.06,cloth);
 endFurniture();// Retain bathroom sanitary positions and shower area.
-beginFurniture('Bathroom basin');box(.32,.77,4.55,.45,.09,.65,stone);sphere(.3,.85,4.53,.23,.09,.27,white);box(.18,.98,4.53,.03,.28,.03,gold);endFurniture();beginFurniture('Toilet');sphere(.9,.4,5.15,.23,.19,.31,white);box(.9,.59,5.4,.43,.65,.16,white);box(.9,.22,5.16,.28,.4,.35,white);endFurniture();beginFurniture('Shower');box(.73,.025,3.58,1.34,.04,.8,stone);box(.14,1.35,3.53,.04,.6,.04,gold);box(.3,1.91,3.53,.32,.025,.26,gold);endFurniture();cabinet(.21,4.55,.27,.54,.58);cabinet(.84,5.47,.8,.17,.43,'x',1.8);
+beginFurniture('Bathroom basin');box(.508,.77,4.55,.45,.09,.65,stone);sphere(.51,.85,4.53,.23,.09,.27,white);box(.43,.98,4.53,.03,.28,.03,gold);endFurniture();beginFurniture('Toilet');sphere(.9,.4,5.15,.23,.19,.31,white);box(.9,.59,5.4,.43,.65,.16,white);box(.9,.22,5.16,.28,.4,.35,white);endFurniture();beginFurniture('Shower');box(.73,.025,3.51,1.08,.04,.76,stone);box(.23,1.35,3.53,.04,.6,.04,gold);box(.3,1.91,3.53,.32,.025,.26,gold);endFurniture();cabinet(.47,4.55,.27,.54,.58);cabinet(1.09,5.42,.8,.17,.43,'x',1.8);
 // Balcony glazing and outdoor bench, compact enough to keep the route open.
 const balconyRailFinish=mat('#568f87',.4,.45);
-structureBox(4.17,1.48,0,2.32,.04,.045,balconyRailFinish,false);structureBox(4.17,.10,0,2.32,.035,.035,balconyRailFinish,false);
-for(let i=0;i<=18;i++)structureBox(3.01+i*2.32/18,.77,0,.018,1.40,.018,balconyRailFinish,false);
-blockers.push({x:4.17,z:0,w:2.32,d:.04,owner:null});beginFurniture('LG FV1409H4W washer/dryer');
+structureBox(4.071,1.48,0,2.32,.04,.045,balconyRailFinish,false);structureBox(4.071,.10,0,2.32,.035,.035,balconyRailFinish,false);
+for(let i=0;i<=18;i++)structureBox(2.911+i*2.32/18,.77,0,.018,1.40,.018,balconyRailFinish,false);
+blockers.push({x:4.071,z:0,w:2.32,d:.04,owner:null});beginFurniture('LG FV1409H4W washer/dryer');
 currentFurniture.userData.dimensionsCm=[60,47.5,85];
 currentFurniture.userData.productUrl='https://www.powerbuy.co.th/th/product/LG-Front-Load-Washer-and-Dryer-Inverter-9and5-kg-FV1409H4W-ABWPETH-Stand-305105';
 // Washer faces west from the east balcony wall; overall envelope is exactly
@@ -317,18 +317,18 @@ const bathroomTileFloor=surveySlab(surveyedBathroom,tileMaterial,.035,.035);bath
 // Fixed white skirting follows the surveyed solid perimeter, including returns.
 const trim=mat('#fffdf5',.38);
 for(let i=0;i<surveyedOuter.length;i++){
- const a=surveyedOuter[i],b=surveyedOuter[(i+1)%surveyedOuter.length];if(a[1]===0&&b[1]===0||a[1]===5.59&&b[1]===5.59)continue;
+ const a=surveyedOuter[i],b=surveyedOuter[(i+1)%surveyedOuter.length];if(a[1]===0&&b[1]===0||a[1]===5.51&&b[1]===5.51)continue;
  const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz),x=(a[0]+b[0])/2,z=(a[1]+b[1])/2,nx=-dz/length,nz=dx/length,sign=insideSurvey(x+nx*.01,z+nz*.01)?1:-1;
  structureBox(x+sign*nx*.012,.045,z+sign*nz*.012,Math.abs(dx)<.001?.018:length,.09,Math.abs(dz)<.001?.018:length,trim,false);
 }
 // Fixed closed main entrance and independently hinged bathroom door.
-for(const x of [3.03,3.85])box(x,1.05,5.59,.025,2.1,.055,gold);
-for(const y of [.035,2.065])box(3.44,y,5.59,.84,.025,.055,gold);
-box(3.71,1.08,5.55,.025,.3,.025,gold);
-for(const z of [-.7,0])box(0,1.2,z,.055,2.4,.025,gold,false,bathPivot);
-for(const y of [.0125,2.3875])box(0,y,-.35,.055,.025,.72,gold,false,bathPivot);
-box(.04,1.08,-.58,.025,.28,.025,gold,false,bathPivot);
-for(const y of [.35,1.7]){box(3.03,y,5.59,.075,.095,.075,gold);box(0,y,0,.075,.095,.075,gold,false,bathPivot)}
+for(const x of [3.141,3.971])box(x,1.05,5.51,.025,2.1,.055,gold);
+for(const y of [.035,2.065])box(3.556,y,5.51,.84,.025,.055,gold);
+box(3.826,1.08,5.47,.025,.3,.025,gold);
+for(const z of [-.85,0])box(0,1.2,z,.055,2.4,.025,gold,false,bathPivot);
+for(const y of [.0125,2.3875])box(0,y,-.425,.055,.025,.87,gold,false,bathPivot);
+box(.04,1.08,-.73,.025,.28,.025,gold,false,bathPivot);
+for(const y of [.35,1.7]){box(3.141,y,5.51,.075,.095,.075,gold);box(0,y,0,.075,.095,.075,gold,false,bathPivot)}
 // Split AC units with intake slats, outlet and status display.
 function aircon(x,z,angle,width){
  const g=new THREE.Group();g.position.set(x,2.29,z);g.rotation.y=angle;scene.add(g);
@@ -338,8 +338,8 @@ function aircon(x,z,angle,width){
  box(width*.32,-.022,.09,.025,.012,.005,new THREE.MeshStandardMaterial({color:'#92d5c0',emissive:'#4b9f88',emissiveIntensity:.25}),false,g);
  return g;
 }
-const livingAC=registerFurniture(aircon(4.27,1.165,0,.78),'AC1 — living room',[78,17,18]);
-const bedroomAC=registerFurniture(aircon(2.70,.61,-Math.PI/2,.70),'AC2 — bedroom',[70,17,18]);
+const livingAC=registerFurniture(aircon(4.1595,1.265,0,.78),'AC1 — living room',[78,17,18]);
+const bedroomAC=registerFurniture(aircon(2.72,.61,-Math.PI/2,.70),'AC2 — bedroom',[70,17,18]);
 // Sliding glass leaves have attached perimeter frames and handles.
 for(const s of sliders){
  const group=new THREE.Group();scene.add(group);group.position.copy(s.p.position);s.p.position.set(0,0,0);group.add(s.p);
@@ -709,23 +709,23 @@ function wallMirror(name,x,y,z,width,height,rotation){
  panel.name=name;
  return panel;
 }
-wallMirror('Living · balcony left',3.245,1.2,1.083,.45,2.4,0);
-wallMirror('Living · balcony right',5.30,1.2,1.083,.46,2.4,0);
-wallMirror('Living · above balcony door',4.27,2.225,1.083,1.60,.35,0);
-wallMirror('Living · beside front door',4.70,1.2,5.587,1.66,2.4,Math.PI);
-wallMirror('Living · above front door',3.44,2.30,5.587,.86,.20,Math.PI);
+wallMirror('Living · balcony left',3.123,1.2,1.183,.424,2.4,0);
+wallMirror('Living · balcony right',5.2075,1.2,1.183,.447,2.4,0);
+wallMirror('Living · above balcony door',4.1595,2.225,1.183,1.649,.35,0);
+wallMirror('Living · beside front door',4.711,1.2,5.507,1.44,2.4,Math.PI);
+wallMirror('Living · above front door',3.556,2.30,5.507,.87,.20,Math.PI);
 
-wallMirror('Bedroom · west wall',.003,1.2,(.44+2.737)/2,2.737-.44,2.4,Math.PI/2);
-wallMirror('Bedroom · west window return',.203,1.2,.22,.44,2.4,Math.PI/2);
-wallMirror('Bedroom · desk corner',(.003+.213)/2,1.2,2.737,.210,2.4,Math.PI);
-wallMirror('Bedroom · west desk return',.213,1.2,(2.737+wardrobeSpec.wall)/2,wardrobeSpec.wall-2.737,2.4,Math.PI/2);
-wallMirror('Bedroom · window left',.375,1.2,.003,.35,2.4,0);
-wallMirror('Bedroom · window right',2.68,1.2,.003,.66,2.4,0);
-wallMirror('Bedroom · window sill wall',1.45,.125,.003,1.80,.25,0);
-wallMirror('Bedroom · above window',1.45,2.225,.003,1.80,.35,0);
+wallMirror('Bedroom · west wall',.003,1.2,(.45+2.709)/2,2.709-.45,2.4,Math.PI/2);
+wallMirror('Bedroom · west window return',.143,1.2,.225,.45,2.4,Math.PI/2);
+wallMirror('Bedroom · desk corner',(.003+.143)/2,1.2,2.709,.14,2.4,Math.PI);
+wallMirror('Bedroom · west desk return',.143,1.2,(2.709+wardrobeSpec.wall)/2,wardrobeSpec.wall-2.709,2.4,Math.PI/2);
+wallMirror('Bedroom · window left',.3285,1.2,.003,.377,2.4,0);
+wallMirror('Bedroom · window right',2.5525,1.2,.003,.517,2.4,0);
+wallMirror('Bedroom · window sill wall',1.4055,.195,.003,1.777,.39,0);
+wallMirror('Bedroom · above window',1.4055,2.19,.003,1.777,.42,0);
 const wardrobeReturnX=wardrobeSpec.left-.003;
-wallMirror('Bedroom · desk wall',(.213+wardrobeReturnX)/2,1.2,wardrobeSpec.wall,wardrobeReturnX-.213,2.4,Math.PI);
-wallMirror('Bedroom · below AC',2.957,1.2,.515,1.03,2.4,-Math.PI/2);
+wallMirror('Bedroom · desk wall',(.143+wardrobeReturnX)/2,1.2,wardrobeSpec.wall,wardrobeReturnX-.143,2.4,Math.PI);
+wallMirror('Bedroom · below AC',2.808,1.2,.59,1.18,2.4,-Math.PI/2);
 currentFurniture=furnitureGroups.find(g=>g.name==='Bedroom wardrobe');
 for(const [side,name] of [[-1,'Wardrobe · left door'],[1,'Wardrobe · right door']])
  wallMirror(name,wardrobeX+side*wardrobeWidth/4,1.20,wardrobeSpec.face,wardrobeWidth/2,2.40,Math.PI);
@@ -744,7 +744,7 @@ if(typeof ResizeObserver!=='undefined')new ResizeObserver(syncMenuHeight).observ
 
 
 // One symmetric built-in assembly around the TV recess.
-const livingCabinetSpec={maxDepth:.35,frontX:cabinetFront,mediaDepth:5.30-cabinetFront};
+const livingCabinetSpec={maxDepth:.35,frontX:cabinetFront,mediaDepth:5.21-cabinetFront};
 const cabinetMirrorPanels=[];
 function tagCabinetMirror(panel){panel.name='living room cabinet mirror';panel.userData.mirrorGroupName='living room cabinet mirror';cabinetMirrorPanels.push(panel);return panel}
 const livingBuiltIn=beginFurniture('Living room built-in storage');endFurniture();
@@ -796,7 +796,7 @@ buildLivingBuiltIn();
 
 // Use the same sharp, black-backed finish for the bathroom mirror.
 bathroomMirror.removeFromParent();bathroomMirrorFrame.removeFromParent();
-bathroomMirror=mirrorPanel(.003,1.2,4.375,1.21,2.4,Math.PI/2,null,false);
+bathroomMirror=mirrorPanel(.264,1.2,4.545,1.25,2.4,Math.PI/2,null,false);
 bathroomMirror.userData.bathroomMirror=true;bathroomMirror.name='Bathroom mirror';bathroomMirrorFinish=bathroomMirror.material;
 const warmSurfaces=[],lights=[],ceilingLights=[];
 function registerCeilingLight(name,fixture,materials,x,z,y=2.35,linear=false){
@@ -917,7 +917,7 @@ function applyLighting(){
 
 function toggleBathroomDoor(){
  const button=document.getElementById('bath-door');
- if(bathOpen&&Math.hypot(camera.position.x-1.66,camera.position.z-4.74)<.86){button.textContent='Step away, then close door';return false}
+ if(bathOpen&&Math.hypot(camera.position.x-1.621,camera.position.z-4.77)<.99){button.textContent='Step away, then close door';return false}
  bathOpen=!bathOpen;bathPivot.rotation.y=bathOpen?Math.PI/2:0;markLightingShadowsDirty();
  button.textContent='Bathroom door: '+(bathOpen?'open':'closed');button.setAttribute('aria-pressed',String(bathOpen));return true;
 }
@@ -1043,7 +1043,7 @@ const fridgeAssembly=furnitureGroups.find(g=>g.name==='Fridge');
 const television=furnitureGroups.find(group=>group.name==='TV');
 for(const child of [...television.children])if(child!==tvDisplay){if(child.userData.mirrorBacking)scene.attach(child);else child.removeFromParent()}
 function moveAssemblyX(group,delta){group.position.x+=delta;for(const blocker of blockers)if(blocker.owner===group)blocker.x+=delta}
-const surveyFurnitureOffsets={'Kitchen counter':.20,'Kitchen wall cupboard':.20,'Fridge':.20,'Kitchen desk':.20,'Kitchen chair':.20,'Shower':.20,'LG FV1409H4W washer/dryer':.22};
+const surveyFurnitureOffsets={'Kitchen counter':.17,'Kitchen wall cupboard':.17,'Fridge':.17,'Kitchen desk':.17,'Kitchen chair':.17,'Shower':.291,'LG FV1409H4W washer/dryer':.13};
 for(const group of furnitureGroups)if(group.name in surveyFurnitureOffsets)moveAssemblyX(group,surveyFurnitureOffsets[group.name]);
 if(fridgeAssembly){scene.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(fridgeAssembly),height=bounds.max.y-bounds.min.y;fridgeAssembly.scale.y=1.4/height;fridgeAssembly.position.y=-bounds.min.y*fridgeAssembly.scale.y;}
 function setFurnitureVisible(group,visible){
@@ -1197,11 +1197,11 @@ scene.traverse(mesh=>{
  const p=mesh.geometry?.parameters;if(mesh.geometry?.type!=='BoxGeometry'||![gold,white,existingFrame].includes(mesh.material))return;
  const vertical=p.height>1&&p.width<.07&&p.depth<.10,header=p.height<.07&&(p.width>.3||p.depth>.3);if(!vertical&&!header)return;
  const v=mesh.getWorldPosition(new THREE.Vector3());
- if(Math.abs(v.z-5.59)<.015&&v.x>=3.0&&v.x<=3.9){mesh.userData.frontDoor=true;return}
+ if(Math.abs(v.z-5.51)<.015&&v.x>=3.0&&v.x<=4.0){mesh.userData.frontDoor=true;return}
  let selected=null,score=Infinity;
  for(const def of doorDefinitions.values()){
   let normal,along,centre,width;
-  if(def.kind==='bathroom'){normal=Math.abs(v.x-1.66);along=v.z;centre=4.39;width=.70}
+  if(def.kind==='bathroom'){normal=Math.abs(v.x-1.621);along=v.z;centre=4.345;width=.85}
   else{const s=def.slider;normal=s.axis==='x'?Math.abs(v.z-s.z):Math.abs(v.x-s.x);along=s.axis==='x'?v.x:v.z;centre=s.axis==='x'?(s.openingCenterX??s.x):s.z;width=s.openingWidth??s.w}
   const rank=normal+Math.abs(along-centre)*.01;if(normal<.075&&Math.abs(along-centre)<=width/2+.035&&rank<score){selected=def;score=rank}
  }
@@ -1366,7 +1366,7 @@ renderer.domElement.onpointerenter=()=>scenePointerInside=true;
 renderer.domElement.onpointerleave=()=>{scenePointerInside=false;hideToggleHover();clearFurnitureHover()};
 setViewerMode('normal');
 
-function allowed(x,z){if(!insideSurvey(x,z))return false;for(let i=0;i<surveyedOuter.length;i++)if(distanceToEdge(x,z,surveyedOuter[i],surveyedOuter[(i+1)%surveyedOuter.length])<.13)return false;let arr=blockers.filter(b=>!b.owner||b.owner.visible);arr.push(bathOpen?{x:1.31,z:4.74,w:.7,d:.035}:{x:1.66,z:4.39,w:.035,d:.7});for(let s of sliders)if(!s.isOpen)arr.push({x:s.x,z:s.z,w:s.axis==='x'?s.w:.025,d:s.axis==='x'?.025:s.w});return !arr.some(b=>Math.abs(x-b.x)<b.w/2+.13&&Math.abs(z-b.z)<b.d/2+.13)}
+function allowed(x,z){if(!insideSurvey(x,z))return false;for(let i=0;i<surveyedOuter.length;i++)if(distanceToEdge(x,z,surveyedOuter[i],surveyedOuter[(i+1)%surveyedOuter.length])<.13)return false;let arr=blockers.filter(b=>!b.owner||b.owner.visible);arr.push(bathOpen?{x:1.196,z:4.77,w:.85,d:.035}:{x:1.621,z:4.345,w:.035,d:.85});for(let s of sliders)if(!s.isOpen)arr.push({x:s.x,z:s.z,w:s.axis==='x'?s.w:.025,d:s.axis==='x'?.025:s.w});return !arr.some(b=>Math.abs(x-b.x)<b.w/2+.13&&Math.abs(z-b.z)<b.d/2+.13)}
 
 const map=document.getElementById('map'),ctx=map.getContext('2d');
 function drawMap(){
@@ -1375,14 +1375,14 @@ function drawMap(){
  function polygon(points,fill){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(px(p[0]),pz(p[1])):ctx.moveTo(px(p[0]),pz(p[1])));ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle='#687b7b';ctx.lineWidth=3;ctx.stroke()}
  polygon(surveyedInterior,'#f6f2e9');polygon(surveyedBalcony,'#d5e8eb');
  ctx.strokeStyle='#697778';ctx.lineWidth=3;
- for(const [x1,z1,x2,z2] of [[3.01,0,3.01,1.03],[.21,3.12,3.01,3.12],[1.66,3.12,1.66,4.04],[1.66,4.74,1.66,5.59]]){ctx.beginPath();ctx.moveTo(px(x1),pz(z1));ctx.lineTo(px(x2),pz(z2));ctx.stroke()}
+ for(const [x1,z1,x2,z2] of [[2.861,0,2.861,1.18],[.14,3.04,2.77,3.04],[2.77,3.045,3.121,3.045],[1.621,3.09,1.621,3.92],[1.621,4.77,1.621,5.51]]){ctx.beginPath();ctx.moveTo(px(x1),pz(z1));ctx.lineTo(px(x2),pz(z2));ctx.stroke()}
  ctx.strokeStyle='#508a96';
  ctx.setLineDash([4,3]);
  for(const [a,b] of [[partition.leftJoin,partition.rightJoin],...partitionSliders.filter(panel=>!panel.isOpen).map(panel=>[panel.z-panel.w/2,panel.z+panel.w/2])]){
   ctx.beginPath();ctx.moveTo(px(partition.x),pz(a));ctx.lineTo(px(partition.x),pz(b));ctx.stroke();
  }
  ctx.setLineDash([]);
- ctx.font='12px system-ui';ctx.fillStyle='#53676b';ctx.fillText('Bedroom',px(.68),pz(1.4));ctx.fillText('Living',px(3.66),pz(2.48));ctx.fillText('Bath',px(.56),pz(4.4));ctx.fillText('Kitchen',px(1.8),pz(4.4));ctx.fillText('Balcony',px(3.47),pz(.53));ctx.fillText('27.56 + 2.51 m²',20,274);
+ ctx.font='12px system-ui';ctx.fillStyle='#53676b';ctx.fillText('Bedroom',px(.68),pz(1.4));ctx.fillText('Living',px(3.66),pz(2.48));ctx.fillText('Bath',px(.56),pz(4.4));ctx.fillText('Kitchen',px(1.8),pz(4.4));ctx.fillText('Balcony',px(3.47),pz(.53));ctx.fillText(polygonArea(surveyedInterior).toFixed(2)+' + '+polygonArea(surveyedBalcony).toFixed(2)+' m²',20,274);
  const x=px(camera.position.x),z=pz(camera.position.z);ctx.fillStyle='#ba8d42';ctx.beginPath();ctx.arc(x,z,5,0,7);ctx.fill();ctx.strokeStyle='#ba8d42';ctx.beginPath();ctx.moveTo(x,z);ctx.lineTo(x-Math.sin(yaw)*15,z-Math.cos(yaw)*15);ctx.stroke();
 }
 
