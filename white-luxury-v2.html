@@ -203,23 +203,23 @@ function cabinet(x,z,w,d,height=2.15,axis='x',base=.05){
 }
 function builtInCabinetBox(x,y,z,w,height,d,front){const mesh=box(x,y,z,w,height,d,white,y-height/2<1.55);return recordCabinetBody(mesh,x,z,w,d,height,y-height/2,front)}
 
-// Bedroom: desk by the stepped wall, full-height wardrobe beside the glass track.
+// Bedroom: wardrobe on the left and workstation on the right.
 beginFurniture('Bed');box(1.18,.20,1.03,1.8,.20,2,white,true);for(const x of [.40,1.96])for(const z of [.17,1.89])box(x,.05,z,.04,.10,.04,dark);box(1.18,.36,1.03,1.79,.12,1.98,cloth);box(1.18,.435,1.36,1.8,.04,1.1,mat('#d3cbbf',1));for(const z of [.6,1.44]){const pillow=box(.55,.48,z,.7,.12,.4,white);pillow.rotation.y=Math.PI/2;}box(.17,.30,1.26,.16,.60,1.62,white);endFurniture();
-const bedroomDesk={left:.15,width:1.45,depth:.55,back:2.985};
+const bedroomDesk={left:1.32,width:1.45,depth:.55,back:2.985};
 const deskCenterX=bedroomDesk.left+bedroomDesk.width/2;
 const workstationX=deskCenterX+.07;
 const wardrobeWidth=1.17;
-const wardrobeLeft=bedroomDesk.left+bedroomDesk.width+.055;
+const wardrobeLeft=.14;
 const wardrobeSpec={left:wardrobeLeft,right:wardrobeLeft+wardrobeWidth,face:2.457,wall:2.987,height:2.40};
 const wardrobeX=wardrobeSpec.left+wardrobeWidth/2;
-const wardrobeEnd=2.77; // Leave 5 mm beside the glass track.
+
 const wardrobeBodyZ=(wardrobeSpec.face+.003+wardrobeSpec.wall)/2;
 const wardrobeDepth=wardrobeSpec.wall-wardrobeSpec.face-.003;
-const wardrobeFillerX=(wardrobeSpec.right+wardrobeEnd)/2;
-const wardrobeFillerWidth=wardrobeEnd-wardrobeSpec.right;
+
+
 beginFurniture('Bedroom wardrobe');
 builtInCabinetBox(wardrobeX,wardrobeSpec.height/2,wardrobeBodyZ,wardrobeWidth,wardrobeSpec.height,wardrobeDepth,'-z');
-box(wardrobeFillerX,wardrobeSpec.height/2,wardrobeBodyZ,wardrobeFillerWidth,wardrobeSpec.height,wardrobeDepth,white,true);
+
 endFurniture();
 beginFurniture('Bedroom desk');
 box(deskCenterX,.77,bedroomDesk.back-bedroomDesk.depth/2,bedroomDesk.width,.07,bedroomDesk.depth,stone,true);
@@ -274,19 +274,19 @@ sofaPart(.833,.216,0,.012,.017,.127,sofaSeam);
 endFurniture();
 beginFurniture('Living room rug');box(4.05,.025,2.95,1.58,.025,2.08,mat('#e2ddd3',1));
 endFurniture();// Kitchen worktop and upper cupboards, fridge and wall-facing desk.
-beginFurniture('Kitchen counter');cabinet(2.11,3.42,1.18,.52,.84);
-// Single 75 cm sink centered on the 122 cm worktop.
-for(const x of [1.6175,2.6025])box(x,.92,3.42,.235,.06,.56,stone);
-box(2.11,.92,3.19,.75,.06,.10,stone);
-box(2.11,.92,3.68,.75,.06,.04,stone);
+beginFurniture('Kitchen counter');cabinet(2.206,3.42,1.36,.52,.84);
+// 140 cm worktop, 75 cm sink with 5 cm left and 8 cm rear margins.
+box(1.531,.92,3.42,.05,.06,.56,stone);box(2.606,.92,3.42,.60,.06,.56,stone);
+box(1.931,.92,3.18,.75,.06,.08,stone);
+box(1.931,.92,3.67,.75,.06,.06,stone);
 const basinSteel=mat('#95a6ab',.36,.65);
-box(2.11,.90,3.45,.75,.012,.42,basinSteel).name='75 cm kitchen sink';
-for(const x of [1.745,2.475])box(x,.929,3.45,.02,.058,.42,basinSteel);
-for(const z of [3.25,3.65])box(2.11,.929,z,.71,.058,.02,basinSteel);
-box(2.11,.908,3.45,.052,.004,.052,dark);
-box(2.11,1.11,3.205,.025,.32,.025,gold);
-box(2.11,1.265,3.29,.025,.025,.195,gold);
-box(2.11,1.24,3.375,.025,.055,.025,gold);
+box(1.931,.90,3.43,.75,.012,.42,basinSteel).name='75 cm kitchen sink';
+for(const x of [1.566,2.296])box(x,.929,3.43,.02,.058,.42,basinSteel);
+for(const z of [3.23,3.63])box(1.931,.929,z,.71,.058,.02,basinSteel);
+box(1.931,.908,3.43,.052,.004,.052,dark);
+box(1.931,1.11,3.18,.025,.32,.025,gold);
+box(1.931,1.265,3.265,.025,.025,.195,gold);
+box(1.931,1.24,3.35,.025,.055,.025,gold);
 endFurniture();cabinet(2.1,3.31,1.18,.3,.61,'x',1.6);beginFurniture('Fridge');cabinet(1.82,5.22,.61,.6,2.15);box(1.82,1.1,4.906,.53,1.89,.025,mat('#d8dddc',.25,.5));box(1.82,1.6,4.88,.48,.015,.02,dark);endFurniture();beginFurniture('Kitchen desk');box(2.42,.77,5.27,.53,.07,.5,stone,true);cabinet(2.42,5.43,.53,.22,.55,'x',1.65);endFurniture();beginFurniture('Kitchen chair');box(2.42,.48,4.87,.4,.08,.4,cloth);box(2.42,.72,4.69,.4,.45,.06,cloth);
 endFurniture();// Retain bathroom sanitary positions and shower area.
 beginFurniture('Bathroom basin');box(.508,.77,4.55,.45,.09,.65,stone);sphere(.51,.85,4.53,.23,.09,.27,white);box(.43,.98,4.53,.03,.28,.03,gold);endFurniture();beginFurniture('Toilet');sphere(.9,.4,5.15,.23,.19,.31,white);box(.9,.59,5.4,.43,.65,.16,white);box(.9,.22,5.16,.28,.4,.35,white);endFurniture();beginFurniture('Shower');box(.73,.025,3.51,1.08,.04,.76,stone);box(.23,1.35,3.53,.04,.6,.04,gold);box(.3,1.91,3.53,.32,.025,.26,gold);endFurniture();cabinet(.47,4.55,.27,.54,.58);cabinet(1.09,5.42,.8,.17,.43,'x',1.8);
@@ -381,9 +381,9 @@ for(const s of sliders){
 }
 updateDoors();
 // Kitchen backsplash and pulls
-box(2.28,1.28,3.155,1.18,.52,.018,stone);
-for(const x of [1.7,2.08,2.48])box(x,.74,3.69,.16,.012,.018,gold);
-for(const x of [1.7,2.08,2.48])box(x,1.7,3.469,.16,.012,.018,gold);
+box(2.376,1.28,3.135,1.40,.52,.018,stone);
+for(const x of [1.87,2.27,2.67])box(x,.74,3.69,.16,.012,.018,gold);
+for(const x of [1.87,2.27,2.67])box(x,1.7,3.469,.16,.012,.018,gold);
 // Bedroom soft furnishing, stitched throw, mattress piping.
 const cushion=mat('#c4b8a5',.95);cushion.map=fabricMap;
 currentFurniture=furnitureGroups.find(g=>g.name==='Bed');for(const z of [.6,1.44]){const pillow=sphere(.72,.54,z,.32,.06,.22,cushion);pillow.rotation.y=Math.PI/2;}
@@ -741,20 +741,20 @@ wallMirror('Living · above front door',3.556,2.30,5.507,.87,.20,Math.PI);
 
 wallMirror('Bedroom · west wall',.003,1.2,(.45+2.709)/2,2.709-.45,2.4,Math.PI/2);
 wallMirror('Bedroom · west window return',.143,1.2,.225,.45,2.4,Math.PI/2);
-wallMirror('Bedroom · desk corner',(.003+.143)/2,1.2,2.709,.14,2.4,Math.PI);
-wallMirror('Bedroom · west desk return',.143,1.2,(2.709+wardrobeSpec.wall)/2,wardrobeSpec.wall-2.709,2.4,Math.PI/2);
+
+
 wallMirror('Bedroom · window left',.3285,1.2,.003,.377,2.4,0);
 wallMirror('Bedroom · window right',2.5525,1.2,.003,.517,2.4,0);
 wallMirror('Bedroom · window sill wall',1.4055,.195,.003,1.777,.39,0);
 wallMirror('Bedroom · above window',1.4055,2.19,.003,1.777,.42,0);
-const wardrobeReturnX=wardrobeSpec.left-.003;
-wallMirror('Bedroom · desk wall',(.143+wardrobeReturnX)/2,1.2,wardrobeSpec.wall,wardrobeReturnX-.143,2.4,Math.PI);
+const wardrobeReturnX=wardrobeSpec.right+.003;
+wallMirror('Bedroom · desk wall',(2.77+wardrobeReturnX)/2,1.2,wardrobeSpec.wall,2.77-wardrobeReturnX,2.4,Math.PI);
 wallMirror('Bedroom · below AC',2.808,1.2,.59,1.18,2.4,-Math.PI/2);
 currentFurniture=furnitureGroups.find(g=>g.name==='Bedroom wardrobe');
 for(const [side,name] of [[-1,'Wardrobe · left door'],[1,'Wardrobe · right door']])
  wallMirror(name,wardrobeX+side*wardrobeWidth/4,1.20,wardrobeSpec.face,wardrobeWidth/2,2.40,Math.PI);
-wallMirror('Bedroom · wardrobe east filler',wardrobeFillerX,1.20,wardrobeSpec.face,wardrobeFillerWidth,2.40,Math.PI);
-wallMirror('Bedroom · wardrobe side return',wardrobeReturnX,1.20,(wardrobeSpec.face+wardrobeSpec.wall)/2,wardrobeSpec.wall-wardrobeSpec.face,2.40,-Math.PI/2);
+
+wallMirror('Bedroom · wardrobe side return',wardrobeReturnX,1.20,(wardrobeSpec.face+wardrobeSpec.wall)/2,wardrobeSpec.wall-wardrobeSpec.face,2.40,Math.PI/2);
 endFurniture();
 document.getElementById('mirrors-toggle').onclick=e=>{
  mirrorsEnabled=!mirrorsEnabled;
@@ -1371,7 +1371,7 @@ function toggleCabinet(group){
   if(opening){
    scene.updateMatrixWorld(true);
    for(const door of section.doors)makeOpenDoorMirror(group,section,door);
-   for(const door of section.doors)door.hinge.rotation.y=door.angle??(door.left?-1:1)*Math.PI*(group.name==='Bedroom wardrobe'?55/180:.5);
+   for(const door of section.doors)door.hinge.rotation.y=door.angle??(door.left?-1:1)*Math.PI*(group.name==='Bedroom wardrobe'?40/180:.5);
   }
  }
  for(const part of group.userData.closedCabinetDecor||[])part.visible=!opening;
