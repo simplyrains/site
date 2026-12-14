@@ -73,7 +73,7 @@ window.finishLoading=function(){if(window.walkthroughRendered)return;window.walk
 <input id="sun-time" type="hidden" value="08:00"><label>Date <input id="sun-date" type="date" value="2026-12-08"></label>
 <details><summary>Location: LPN Place Ratchayothin C (editable)</summary><label>Latitude <input id="sun-lat" type="number" value="13.8302159" min="-90" max="90" step="0.0001"></label><label>Longitude <input id="sun-lon" type="number" value="100.5716465" min="-180" max="180" step="0.0001"></label><label>UTC offset <input id="sun-zone" type="number" value="7" min="-12" max="14" step="0.25"></label></details>
 <label>Window view <select id="night-view-mode"><option value="auto" selected>Day / night photos: automatic</option><option value="day">08:00 daytime photo</option><option value="on">22:00 night photo</option><option value="off">Hide window photos</option></select></label><p id="night-photo-status">Your window photos · 8 Dec 2026, 08:00 / 7 Dec 2026, 22:00 · 2D backdrops facing 150°</p><p id="sun-status" role="status">Approximate solar position · window 150° · main door 330°.</p></details><details><summary>Ceiling lights</summary><button id="ceiling-on-all">All ceiling on</button><button id="ceiling-off-all">All ceiling off</button><p>Tap a ceiling fixture to switch it. At night, all room lights off leaves only faint outdoor illumination. Daylight remains when the sun is above the horizon.</p><div id="ceiling-light-list"></div></details></details>
-<details class="menu-row" id="help-menu"><summary>Help &amp; measurement</summary><button id="measure-clear">Clear measurement</button><p id="measure-status" role="status" aria-live="polite">Enable Measure, then tap two model surfaces. Dimensions follow this concept model.</p><details id="intro-panel"><summary>White Residence</summary><h1>White Residence</h1><p>Luxury white renovation · site dimensions · 2.4 m ceiling</p><p>Drag to look • WASD to move • Arrow keys to look • Mobile: left stick to move, right stick to look. Push farther to go faster.</p></details><details id="note" class="inline-help"><summary>Model notes</summary>Site measurements in cm. AN is 177.7 wide and 159 high with a 39 sill. Y is permanently open. W and AP set the 212 and 87 cm reference spans along the open bedroom side. Wall thicknesses, balcony depth and remaining offsets are inferred. The bathroom and kitchen have a 3 cm difference in partition depth. Opaque white bathroom door; other doors are glass, with a yellow glass main entrance. Existing-style metal balcony railing: 1.5 m. Exterior window/door headers and concrete returns are retained. Window bearing: 150° clockwise from north; main door: 330°. Sun location: LPN Place Ratchayothin, Building C. Main door stays closed. Use the bathroom door button separately. Use Lighting &amp; time to switch ceiling lights individually.</details></details>
+<details class="menu-row" id="help-menu"><summary>Help &amp; measurement</summary><button id="measure-clear">Clear measurement</button><p id="measure-status" role="status" aria-live="polite">Enable Measure, then tap two model surfaces. Dimensions follow this concept model.</p><details id="intro-panel"><summary>White Residence</summary><h1>White Residence</h1><p>Luxury white renovation · site dimensions · 2.4 m ceiling</p><p>Drag to look • WASD to move • Arrow keys to look • Mobile: left stick to move, right stick to look. Push farther to go faster.</p></details><details id="note" class="inline-help"><summary>Model notes</summary>Site measurements in cm. AN is 177.7 wide and 159 high with a 39 sill. The bedroom slider closes across Y and AP to the balcony wall. Wall thicknesses, balcony depth and remaining offsets are inferred. The bathroom and kitchen have a 3 cm difference in partition depth. Opaque white bathroom door; other doors are glass, with a yellow glass main entrance. Existing-style metal balcony railing: 1.5 m. Exterior window/door headers and concrete returns are retained. Window bearing: 150° clockwise from north; main door: 330°. Sun location: LPN Place Ratchayothin, Building C. Main door stays closed. Use the bathroom door button separately. Use Lighting &amp; time to switch ceiling lights individually.</details></details>
 </details></nav></aside><script>(()=>{const button=document.getElementById('menus-toggle');button.addEventListener('click',()=>{const hidden=document.body.classList.toggle('menus-hidden');button.textContent=hidden?'Show menus':'Hide menus';button.setAttribute('aria-pressed',String(hidden));});})();</script><script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -145,8 +145,8 @@ windowPart(1.4055,.66375,.027,.4775);
 for(const [x,w] of [[.749875,.39575],[1.4055,.8615],[2.061125,.39575]])windowPart(x,1.44125,w,1.0075,glass,.018);
 for(const x of [.972,1.839])windowPart(x,.66375,.84,.4775,glass,.018);
 // Fixed external bedroom/balcony divider and retained internal renovation partitions.
-wz(2.861,.59,1.18); // Y left permanently clear
-const partition={x:3.122,bedroomX:3.151,kitchenX:3.094,start:2.12,leftJoin:2.99,rightJoin:4.36,end:5.51};
+wz(2.861,.59,1.18); // Bedroom slider meets the inner balcony wall face.
+const partition={x:3.122,bedroomX:3.151,kitchenX:3.094,start:1.1925,leftJoin:2.99,rightJoin:4.36,end:5.51};
 const fixedGlassWidth=partition.rightJoin-partition.leftJoin;
 const fixedGlassZ=(partition.leftJoin+partition.rightJoin)/2;
 const partitionCenterPane=structureBox(partition.x,1.2,fixedGlassZ,.016,2.37,fixedGlassWidth,glass,true);
@@ -154,10 +154,10 @@ partitionCenterPane.name='Fixed center glass panel';
 partitionCenterPane.castShadow=false;
 for(const z of [partition.leftJoin,partition.rightJoin])
  structureBox(partition.x,1.2,z,.025,2.4,.024,existingFrame,false);
-structureBox(partition.bedroomX,1.2,partition.start-.0245,.025,2.4,.024,existingFrame,false);
+
 structureBox(partition.kitchenX,1.2,partition.end,.025,2.4,.024,existingFrame,false);
 for(const y of [.0125,2.3875])
- for(const [x,a,b] of [[partition.bedroomX,partition.start,3.86],[partition.x,partition.leftJoin,partition.rightJoin],[partition.kitchenX,3.21,partition.end]])
+ for(const [x,a,b] of [[partition.bedroomX,1.18,partition.rightJoin],[partition.x,partition.leftJoin,partition.rightJoin],[partition.kitchenX,3.21,partition.end]])
   structureBox(x,y,(a+b)/2,.026,.025,b-a,existingFrame,false);
 wx(1.455,3.04,2.63);structureBox(2.9455,1.2,3.045,.351,2.4,.09);structureBox(2.396,1.2,3.105,1.45,2.4,.03);structureBox(1.596,1.2,3.505,.05,2.4,.83);structureBox(1.646,1.2,3.52,.05,2.4,.80);structureBox(1.596,1.2,5.16,.05,2.4,.70);structureBox(1.646,1.2,5.14,.05,2.4,.74);
 const showerFixedPane=structureBox(.746,1.2,3.89,.55,2.4,.025,glass,true);
@@ -178,7 +178,7 @@ const partitionSliders=[
  const w=end-start,z=(start+end)/2;
  const pane=box(x,1.2,z,.016,2.375,w-.025,glass);
  pane.castShadow=false;
- return {p:pane,pane,x,z,w,axis:'z',travel:direction*w,height:2.4,frameMaterial:existingFrame,name,isOpen:true,partition:true};
+ return {p:pane,pane,x,z,w,axis:'z',travel:direction>0?fixedGlassWidth-.0125:direction*w,height:2.4,frameMaterial:existingFrame,name,isOpen:direction<0,partition:true};
 });
 sliders.push(...partitionSliders);
 frame(4.1595,1.13,1.649,'x',2.05,existingFrame);
@@ -423,6 +423,10 @@ for(const s of sliders){
  if(s.axis==='z')pull.rotation.y=Math.sign(s.x-partition.x)*Math.PI/2;
  group.add(pull);
  const reach=s.x===partition.bedroomX?.029:.05;
+ if(s.x===partition.bedroomX){
+  box(0,0,-.05,.014,.36,.012,gold,false,pull);
+  for(const y of [-.15,.15])box(0,y,-.029,.016,.022,.042,gold,false,pull);
+ }
  box(0,0,reach,.014,.36,.012,gold,false,pull);
  for(const y of [-.15,.15])box(0,y,(reach+.008)/2,.016,.022,reach-.008,gold,false,pull);
  s.p=group;
@@ -1492,7 +1496,7 @@ renderer.domElement.onpointerenter=()=>scenePointerInside=true;
 renderer.domElement.onpointerleave=()=>{scenePointerInside=false;hideToggleHover();clearFurnitureHover()};
 setViewerMode('normal');
 
-function allowed(x,z){if(!insideSurvey(x,z))return false;for(let i=0;i<surveyedOuter.length;i++)if(distanceToEdge(x,z,surveyedOuter[i],surveyedOuter[(i+1)%surveyedOuter.length])<.13)return false;let arr=blockers.filter(b=>!b.owner||b.owner.visible);arr.push(bathOpen?{x:1.196,z:4.77,w:.85,d:.035}:{x:1.621,z:4.345,w:.035,d:.85});for(let s of sliders)if(!s.isOpen)arr.push({x:s.x,z:s.z,w:s.axis==='x'?s.w:.025,d:s.axis==='x'?.025:s.w});return !arr.some(b=>Math.abs(x-b.x)<b.w/2+.13&&Math.abs(z-b.z)<b.d/2+.13)}
+function allowed(x,z){if(!insideSurvey(x,z))return false;for(let i=0;i<surveyedOuter.length;i++)if(distanceToEdge(x,z,surveyedOuter[i],surveyedOuter[(i+1)%surveyedOuter.length])<.13)return false;let arr=blockers.filter(b=>!b.owner||b.owner.visible);arr.push(bathOpen?{x:1.196,z:4.77,w:.85,d:.035}:{x:1.621,z:4.345,w:.035,d:.85});for(const s of sliders)arr.push({x:s.p.position.x,z:s.p.position.z,w:s.axis==='x'?s.w:.025,d:s.axis==='x'?.025:s.w});return !arr.some(b=>Math.abs(x-b.x)<b.w/2+.13&&Math.abs(z-b.z)<b.d/2+.13)}
 
 const map=document.getElementById('map'),ctx=map.getContext('2d');
 function drawMap(){
