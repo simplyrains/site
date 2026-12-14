@@ -1193,7 +1193,7 @@ function setMirrorVisible(index,visible){
  clearFurnitureHover();const entry=mirrorEntries[index];entry.enabled=visible;syncMirrorEntryVisibility(entry);
  const input=document.getElementById('mirror-visible-'+index);if(input)input.checked=visible;
 }
-const defaultHiddenMirrors=new Set(['Bedroom · desk wall','Bedroom · window left','Bedroom · window right','Living · balcony left','Living · balcony right']);
+const defaultHiddenMirrors=new Set(['Wardrobe · left door','Wardrobe · right door','Bedroom · wardrobe side return','Bedroom · desk wall','Bedroom · window left','Bedroom · window right','Living · balcony left','Living · balcony right']);
 for(const entry of mirrorEntries)if(defaultHiddenMirrors.has(entry.name)){entry.enabled=false;syncMirrorEntryVisibility(entry)}
 document.getElementById('mirror-list').innerHTML=mirrorEntries.map((entry,index)=>'<label><input id="mirror-visible-'+index+'" data-mirror-index="'+index+'" type="checkbox"'+(entry.enabled?' checked':'')+'><span>'+entry.name+'</span></label>').join('');
 for(const input of document.querySelectorAll('[data-mirror-index]'))input.onchange=e=>setMirrorVisible(Number(e.target.dataset.mirrorIndex),e.target.checked);
