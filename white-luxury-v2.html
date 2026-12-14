@@ -146,16 +146,19 @@ for(const [x,w] of [[.749875,.39575],[1.4055,.8615],[2.061125,.39575]])windowPar
 for(const x of [.972,1.839])windowPart(x,.66375,.84,.4775,glass,.018);
 // Fixed external bedroom/balcony divider and retained internal renovation partitions.
 wz(2.861,.59,1.18); // Y left permanently clear
-const partition={x:3.111,start:2.12,leftJoin:2.99,rightJoin:4.36,end:5.51};
+const partition={x:3.122,bedroomX:3.151,kitchenX:3.094,start:2.12,leftJoin:2.99,rightJoin:4.36,end:5.51};
 const fixedGlassWidth=partition.rightJoin-partition.leftJoin;
 const fixedGlassZ=(partition.leftJoin+partition.rightJoin)/2;
 const partitionCenterPane=structureBox(partition.x,1.2,fixedGlassZ,.016,2.37,fixedGlassWidth,glass,true);
 partitionCenterPane.name='Fixed center glass panel';
 partitionCenterPane.castShadow=false;
-for(const z of [partition.start,partition.leftJoin,partition.rightJoin,partition.end])
+for(const z of [partition.leftJoin,partition.rightJoin])
  structureBox(partition.x,1.2,z,.025,2.4,.024,existingFrame,false);
+structureBox(partition.bedroomX,1.2,partition.start-.0245,.025,2.4,.024,existingFrame,false);
+structureBox(partition.kitchenX,1.2,partition.end,.025,2.4,.024,existingFrame,false);
 for(const y of [.0125,2.3875])
- structureBox(partition.x,y,(partition.start+partition.end)/2,.11,.025,partition.end-partition.start,existingFrame,false);
+ for(const [x,a,b] of [[partition.bedroomX,partition.start,3.86],[partition.x,partition.leftJoin,partition.rightJoin],[partition.kitchenX,3.21,partition.end]])
+  structureBox(x,y,(a+b)/2,.026,.025,b-a,existingFrame,false);
 wx(1.455,3.04,2.63);structureBox(2.9455,1.2,3.045,.351,2.4,.09);structureBox(2.396,1.2,3.105,1.45,2.4,.03);structureBox(1.596,1.2,3.505,.05,2.4,.83);structureBox(1.646,1.2,3.52,.05,2.4,.80);structureBox(1.596,1.2,5.16,.05,2.4,.70);structureBox(1.646,1.2,5.14,.05,2.4,.74);
 const showerFixedPane=structureBox(.746,1.2,3.89,.55,2.4,.025,glass,true);
 // AO measured opening, existing height
@@ -169,8 +172,8 @@ structureBox(3.556,2.275,5.56,.87,.25,.10,wall,false);
 function frame(x,z,w,axis='x',height=2.4,frameMaterial=gold){if(axis==='x'){box(x-w/2,height/2,z,.025,height,.045,frameMaterial);box(x+w/2,height/2,z,.025,height,.045,frameMaterial);box(x,height-.0125,z,w,.025,.045,frameMaterial)}else{box(x,height/2,z-w/2,.045,height,.025,frameMaterial);box(x,height/2,z+w/2,.045,height,.025,frameMaterial);box(x,height-.0125,z,.045,.025,w,frameMaterial)}}
 const sliders=[];
 const partitionSliders=[
- ['Bedroom glass panel',partition.x-.043,partition.start,partition.leftJoin,1],
- ['Kitchen glass panel',partition.x+.043,partition.rightJoin,partition.end,-1]
+ ['Bedroom glass panel',partition.bedroomX,partition.start,partition.leftJoin,1],
+ ['Kitchen glass panel',partition.kitchenX,partition.rightJoin,partition.end,-1]
 ].map(([name,x,start,end,direction])=>{
  const w=end-start,z=(start+end)/2;
  const pane=box(x,1.2,z,.016,2.375,w-.025,glass);
@@ -274,7 +277,10 @@ sofaPart(.833,.216,0,.012,.017,.127,sofaSeam);
 endFurniture();
 beginFurniture('Living room rug');box(4.05,.025,2.95,1.58,.025,2.08,mat('#e2ddd3',1));
 endFurniture();// Kitchen worktop and upper cupboards, fridge and wall-facing desk.
-beginFurniture('Kitchen counter');cabinet(2.206,3.42,1.36,.52,.84);
+// Anchor the 140 cm assembly to wall M, leaving 5 mm at the bathroom return.
+const counterLeft=1.671+.005,counterWidth=1.40;
+if(counterLeft+counterWidth>Math.min(3.121,partition.kitchenX-.0125))throw Error('Insufficient kitchen wall clearance');
+beginFurniture('Kitchen counter');box(2.206,1.28,3.135,counterWidth,.52,.018,stone);cabinet(2.206,3.42,1.36,.52,.84);
 // 140 cm worktop, 75 cm sink with 5 cm left and 8 cm rear margins.
 box(1.531,.92,3.42,.05,.06,.56,stone);box(2.606,.92,3.42,.60,.06,.56,stone);
 box(1.931,.92,3.18,.75,.06,.08,stone);
@@ -409,22 +415,21 @@ for(const s of sliders){
  const w=s.axis==='x'?s.w:.025,d=s.axis==='x'?.025:s.w,height=s.height||2.4,finish=s.frameMaterial||gold;
  for(const y of [-height/2+.0125,height/2-.0125])box(0,y,0,w,.025,d,finish,false,group);
  for(const edge of [-1,1])box(s.axis==='x'?edge*s.w/2:0,0,s.axis==='z'?edge*s.w/2:0,.025,height,.025,finish,false,group);
- // Keep the knob on the face away from the overlapping panel.
+ // Vertical pulls face away from the stacked glass.
  const pull=new THREE.Group();
- pull.name=s.name+' knob';
+ pull.name=s.name+' vertical pull';
  const edge=-Math.sign(s.travel)*(s.w/2-.075);
- pull.position.set(s.axis==='x'?edge:0,1.0-group.position.y,s.axis==='z'?edge:0);
+ pull.position.set(s.axis==='x'?edge:0,1.05-group.position.y,s.axis==='z'?edge:0);
  if(s.axis==='z')pull.rotation.y=Math.sign(s.x-partition.x)*Math.PI/2;
  group.add(pull);
- for(const [radius,length,z] of [[.032,.006,.012],[.012,.03,.028],[.027,.022,.051]]){
-  const piece=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,length,32),gold);
-  piece.rotation.x=Math.PI/2;piece.position.z=z;pull.add(piece);
- }
+ const reach=s.x===partition.bedroomX?.029:.05;
+ box(0,0,reach,.014,.36,.012,gold,false,pull);
+ for(const y of [-.15,.15])box(0,y,(reach+.008)/2,.016,.022,reach-.008,gold,false,pull);
  s.p=group;
 }
 updateDoors();
 // Kitchen backsplash and pulls
-box(2.376,1.28,3.135,1.40,.52,.018,stone);
+
 for(const x of [1.87,2.27,2.67])box(x,.74,3.69,.16,.012,.018,gold);
 
 // Bedroom soft furnishing, stitched throw, mattress piping.
@@ -1148,7 +1153,7 @@ const fridgeAssembly=furnitureGroups.find(g=>g.name==='Fridge');
 const television=furnitureGroups.find(group=>group.name==='TV');
 for(const child of [...television.children])if(child!==tvDisplay){if(child.userData.mirrorBacking)scene.attach(child);else child.removeFromParent()}
 function moveAssemblyX(group,delta){group.position.x+=delta;for(const blocker of blockers)if(blocker.owner===group)blocker.x+=delta}
-const surveyFurnitureOffsets={'Kitchen counter':.17,'Fridge':.17,'Kitchen desk':.17,'Kitchen chair':.17,'Shower':.291,'LG FV1409H4W washer/dryer':.13};
+const surveyFurnitureOffsets={'Kitchen counter':counterLeft-1.506,'Fridge':.17,'Kitchen desk':.17,'Kitchen chair':.17,'Shower':.291,'LG FV1409H4W washer/dryer':.13};
 for(const group of furnitureGroups)if(group.name in surveyFurnitureOffsets)moveAssemblyX(group,surveyFurnitureOffsets[group.name]);
 if(fridgeAssembly){scene.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(fridgeAssembly),height=bounds.max.y-bounds.min.y;fridgeAssembly.scale.y=1.4/height;fridgeAssembly.position.y=-bounds.min.y*fridgeAssembly.scale.y;}
 function setFurnitureVisible(group,visible){
@@ -1488,8 +1493,8 @@ function drawMap(){
  for(const [x1,z1,x2,z2] of [[2.861,0,2.861,1.18],[.14,3.04,2.77,3.04],[2.77,3.045,3.121,3.045],[1.621,3.09,1.621,3.92],[1.621,4.77,1.621,5.51]]){ctx.beginPath();ctx.moveTo(px(x1),pz(z1));ctx.lineTo(px(x2),pz(z2));ctx.stroke()}
  ctx.strokeStyle='#508a96';
  ctx.setLineDash([4,3]);
- for(const [a,b] of [[partition.leftJoin,partition.rightJoin],...partitionSliders.filter(panel=>!panel.isOpen).map(panel=>[panel.z-panel.w/2,panel.z+panel.w/2])]){
-  ctx.beginPath();ctx.moveTo(px(partition.x),pz(a));ctx.lineTo(px(partition.x),pz(b));ctx.stroke();
+ for(const [trackX,a,b] of [[partition.x,partition.leftJoin,partition.rightJoin],...partitionSliders.map(panel=>[panel.x,panel.p.position.z-panel.w/2,panel.p.position.z+panel.w/2])]){
+  ctx.beginPath();ctx.moveTo(px(trackX),pz(a));ctx.lineTo(px(trackX),pz(b));ctx.stroke();
  }
  ctx.setLineDash([]);
  ctx.font='12px system-ui';ctx.fillStyle='#53676b';ctx.fillText('Bedroom',px(.68),pz(1.4));ctx.fillText('Living',px(3.66),pz(2.48));ctx.fillText('Bath',px(.56),pz(4.4));ctx.fillText('Kitchen',px(1.8),pz(4.4));ctx.fillText('Balcony',px(3.47),pz(.53));ctx.fillText(polygonArea(surveyedInterior).toFixed(2)+' + '+polygonArea(surveyedBalcony).toFixed(2)+' m²',20,274);
