@@ -182,11 +182,11 @@ const partitionSliders=[
 });
 sliders.push(...partitionSliders);
 frame(4.1595,1.13,1.649,'x',2.05,existingFrame);
-frame(3.74725,1.105,.8245,'x',2.05,existingFrame);
-const balconyFixedPane=structureBox(3.74725,1.025,1.105,.7995,2.025,.018,glass,true);
+frame(4.57175,1.105,.8245,'x',2.05,existingFrame);
+const balconyFixedPane=structureBox(4.57175,1.025,1.105,.7995,2.025,.018,glass,true);
 structureBox(4.1595,.0125,1.13,1.649,.025,.09,existingFrame,false);
-const balconyLeaf=box(4.57175,1.025,1.155,.7995,2.025,.018,glass);
-sliders.push({p:balconyLeaf,pane:balconyLeaf,x:4.57175,z:1.155,w:.8245,axis:'x',travel:-.8245,height:2.05,frameMaterial:existingFrame,name:'Balcony sliding door',isOpen:true,fixedPane:balconyFixedPane,openingCenterX:4.1595,openingWidth:1.649});
+const balconyLeaf=box(3.74725,1.025,1.155,.7995,2.025,.018,glass);
+sliders.push({p:balconyLeaf,pane:balconyLeaf,x:3.74725,z:1.155,w:.8245,axis:'x',travel:.8245,height:2.05,frameMaterial:existingFrame,name:'Balcony sliding door',isOpen:true,fixedPane:balconyFixedPane,openingCenterX:4.1595,openingWidth:1.649});
 frame(1.021,3.92,1.10,'x',2.4,existingFrame);const showerLeaf=box(1.296,1.2,3.935,.525,2.375,.018,glass);
 sliders.push({p:showerLeaf,pane:showerLeaf,x:1.296,z:3.935,w:.55,axis:'x',travel:-.55,height:2.4,frameMaterial:existingFrame,name:'Shower sliding door',isOpen:false,fixedPane:showerFixedPane,openingCenterX:1.021,openingWidth:1.10});
 
